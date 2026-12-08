@@ -106,6 +106,7 @@ func _instance_forest(root: Node3D) -> void:
 	var multimesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.instance_count = 5000
+	# color_format defaults to COLOR_NONE (0)
 	multimesh.mesh = BoxMesh.new()
 	multimesh.mesh.size = Vector3(1, 10, 1)
 	
