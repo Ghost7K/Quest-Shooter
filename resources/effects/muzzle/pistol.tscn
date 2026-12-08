@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="//pistol_muzzle"]
+
+[ext_resource type="Curve" path="res://resources/effects/muzzle/pistol_scale.tres" id="1"]
+[ext_resource type="Gradient" path="res://resources/effects/muzzle/pistol_color.tres" id="2"]
+
+[node name="pistol" type="Node3D"]
+name = "pistol"
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+emitting = false
+one_shot = true
+amount = 10
+lifetime = 0.05
+explosiveness = 1.0
+initial_velocity = Vector3(0, 15.0, 0)
+gravity = Vector3(0, -9.81, 0)
+scale = Vector3(0.3, 0.3, 0.3)
+scale_curve = ExtResource("1")
+color_ramp = ExtResource("2")

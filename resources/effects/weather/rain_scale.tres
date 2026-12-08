@@ -1,0 +1,4 @@
+[gd_resource type="Curve" load_steps=1 format=3]
+
+[resource]
+points = [[0.0, 1.0], [1.0, 0.0]]

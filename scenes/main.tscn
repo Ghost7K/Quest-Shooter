@@ -1,0 +1,13 @@
+[gd_scene load_steps=5 format=3 uid="//main_scene"]
+
+[ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/entities/vehicle.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/entities/projectile.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/maps/island_4x4.tscn" id="4"]
+
+[node name="Main" type="Node"]
+main_loop = true
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="World/IslandMap" type="Node3D" instance=ExtResource("4") parent="World"]

@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="//projectile_entity"]
+
+[ext_resource type="Script" path="res://scripts/entities/Projectile.gd" id="1"]
+
+[sub_resource type="SphereShape3D" id="1"]
+radius = 0.05
+
+[node name="Projectile" type="RigidBody3D"]
+script = ExtResource("1")
+mode = 3
+
+[node name="Projectile/CollisionShape3D" type="CollisionShape3D"]
+shape = SubResource("1")

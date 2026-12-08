@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="//wood_debris"]
+
+[ext_resource type="Curve" path="res://resources/effects/debris/wood_scale.tres" id="1"]
+[ext_resource type="Gradient" path="res://resources/effects/debris/wood_color.tres" id="2"]
+
+[node name="wood" type="Node3D"]
+name = "wood"
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+emitting = false
+one_shot = true
+amount = 25
+lifetime = 1.5
+explosiveness = 0.8
+initial_velocity = Vector3(0, 8.0, 0)
+gravity = Vector3(0, -9.81, 0)
+scale = Vector3(0.2, 0.2, 0.2)
+scale_curve = ExtResource("1")
+color_ramp = ExtResource("2")

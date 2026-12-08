@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="//sparks_metal"]
+
+[ext_resource type="Curve" path="res://resources/effects/sparks/sparks_metal_scale.tres" id="1"]
+[ext_resource type="Gradient" path="res://resources/effects/sparks/sparks_metal_color.tres" id="2"]
+
+[node name="sparks_metal" type="Node3D"]
+name = "sparks_metal"
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+emitting = false
+one_shot = true
+amount = 20
+lifetime = 0.3
+explosiveness = 0.8
+initial_velocity = Vector3(0, 12.0, 0)
+gravity = Vector3(0, -9.81, 0)
+scale = Vector3(0.15, 0.15, 0.15)
+scale_curve = ExtResource("1")
+color_ramp = ExtResource("2")

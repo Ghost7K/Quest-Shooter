@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="//spawn_point"]
+
+[ext_resource type="Script" path="res://scripts/entities/SpawnPoint.gd" id="1"]
+
+[sub_resource type="CylinderShape3D" id="1"]
+radius = 5.0
+height = 2.0
+
+[node name="SpawnPoint" type="Node3D"]
+script = ExtResource("1")
+
+team = -1
+radius = 5.0
+
+[node name="Area3D" type="Area3D" parent="."]
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Area3D/CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("1")

@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="//snow_weather"]
+
+[ext_resource type="Curve" path="res://resources/effects/weather/snow_scale.tres" id="1"]
+[ext_resource type="Gradient" path="res://resources/effects/weather/snow_color.tres" id="2"]
+
+[node name="snow" type="Node3D"]
+name = "snow"
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+emitting = false
+one_shot = true
+amount = 80
+lifetime = 5.0
+explosiveness = 0.3
+initial_velocity = Vector3(0, -15.0, 0)
+gravity = Vector3(0, 0, 0)
+scale = Vector3(0.3, 0.3, 0.3)
+scale_curve = ExtResource("1")
+color_ramp = ExtResource("2")

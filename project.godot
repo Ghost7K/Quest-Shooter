@@ -1,0 +1,67 @@
+[application]
+
+config/name="Quest-Shooter"
+config/icon="res://icon.svg"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("XR", "3D", "Physics3D", "Navigation3D", "Animation", "Audio", "Particles", "UI")
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/resizable=true
+window/size/fullscreen_mode=2
+window/vsync/mode=1
+
+[rendering]
+
+rendering/rendering_device="forward_plus"
+rendering/quality/filters/anisotropic_filter_level=16
+rendering/environment/defaults/default_clear_color=Color(0.1, 0.1, 0.15, 1)
+rendering/environment/defaults/default_sky_orientation=Vector3(0, 0, 0)
+rendering/shaders/shader_cache_mode=1
+rendering/occlusion_culling/use_occlusion_culling=true
+rendering/occlusion_culling/bvh_max_depth=64
+
+[rendering.occlusion_culling]
+
+[baking]
+
+baking/bake_gi=false
+
+[physics]
+
+physics/3d/physics_engine="JoltPhysics"
+physics/3d/solver_iterations=8
+physics/common/physics_tick=60
+
+[physics.jolt]
+
+physics/jolt/collision_tolerance=0.01
+physics/jolt/max_sub_steps=4
+
+[navigation]
+
+navigation/3d/default_cell_size=0.5
+navigation/3d/default_cell_height=0.05
+navigation/3d/up_vector=Vector3(0, 1, 0)
+
+[xr]
+
+xr/openxr/enabled=true
+xr/openxr/required_features=PackedStringArray("XR_EXT_hand_tracking", "XR_EXT_eye_gaze_interaction", "XR_KHR_composition_layer_depth", "XR_META_quad_rendering")
+xr/openxr/optional_features=PackedStringArray("XR_FB_passthrough", "XR_EXT_face_tracking", "XR_EXT_body_tracking")
+
+[autoload]
+
+XRManager="*res://autoload/XRManager.gd"
+PhysicsManager="*res://autoload/PhysicsManager.gd"
+NavigationManager="*res://autoload/NavigationManager.gd"
+TerrainManager="*res://autoload/TerrainManager.gd"
+VoxelManager="*res://autoload/VoxelManager.gd"
+EffectManager="*res://autoload/EffectManager.gd"
+GameManager="*res://scripts/core/GameManager.gd"
+InputManager="*res://scripts/core/InputManager.gd"
+WeaponManager="*res://scripts/weapons/WeaponManager.gd"
+AIManager="*res://scripts/ai/AIManager.gd"
+MultiplayerManager="*res://scripts/network/MultiplayerManager.gd"

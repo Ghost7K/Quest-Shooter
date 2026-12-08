@@ -1,0 +1,4 @@
+[gd_resource type="Gradient" load_steps=1 format=3]
+
+[resource]
+colors = [[0.0, Color(0.5, 0.35, 0.2, 1.0)], [1.0, Color(0.3, 0.2, 0.1, 0.0)]]

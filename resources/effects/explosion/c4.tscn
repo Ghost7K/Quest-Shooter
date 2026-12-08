@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="//c4_explosion"]
+
+[ext_resource type="Curve" path="res://resources/effects/explosion/c4_scale.tres" id="1"]
+[ext_resource type="Gradient" path="res://resources/effects/explosion/c4_color.tres" id="2"]
+
+[node name="c4" type="Node3D"]
+name = "c4"
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+emitting = false
+one_shot = true
+amount = 80
+lifetime = 2.0
+explosiveness = 1.0
+initial_velocity = Vector3(0, 25.0, 0)
+gravity = Vector3(0, -9.81, 0)
+scale = Vector3(2.0, 2.0, 2.0)
+scale_curve = ExtResource("1")
+color_ramp = ExtResource("2")

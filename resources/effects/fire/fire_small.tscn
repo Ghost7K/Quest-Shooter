@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="//fire_small"]
+
+[ext_resource type="Curve" path="res://resources/effects/fire/fire_small_scale.tres" id="1"]
+[ext_resource type="Gradient" path="res://resources/effects/fire/fire_small_color.tres" id="2"]
+
+[node name="fire_small" type="Node3D"]
+name = "fire_small"
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+emitting = false
+one_shot = true
+amount = 40
+lifetime = 1.5
+explosiveness = 0.8
+initial_velocity = Vector3(0, 10.0, 0)
+gravity = Vector3(0, -5.0, 0)
+scale = Vector3(1.0, 1.0, 1.0)
+scale_curve = ExtResource("1")
+color_ramp = ExtResource("2")

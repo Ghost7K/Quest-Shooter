@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="//island_map"]
+
+[ext_resource type="Script" path="res://scripts/maps/IslandMap.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/entities/spawn_point.tscn" id="2"]
+
+[node name="IslandMap" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Terrain" type="Node3D" parent="."]
+name = "Terrain"
+
+[node name="Structures" type="Node3D" parent="."]
+name = "Structures"
+
+[node name="Vegetation" type="Node3D" parent="."]
+name = "Vegetation"
+
+[node name="Water" type="Node3D" parent="."]
+name = "Water"
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+name = "SpawnPoints"
+
+[node name="AlphaSpawn" type="Node3D" instance=ExtResource("2") parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1500, 50, -1500)
+team = 0
+
+[node name="BravoSpawn" type="Node3D" instance=ExtResource("2") parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1500, 50, 1500)
+team = 1
+
+[node name="FreeForAll" type="Node3D" instance=ExtResource("2") parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
+team = -1
+
+[node name="Objectives" type="Node3D" parent="."]
+name = "Objectives"
+
+[node name="NavMesh" type="NavigationRegion3D" parent="."]
+name = "NavMesh"
+navigation_layers = 1

@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="//smoke_drift"]
+
+[ext_resource type="Curve" path="res://resources/effects/smoke/smoke_drift_scale.tres" id="1"]
+[ext_resource type="Gradient" path="res://resources/effects/smoke/smoke_drift_color.tres" id="2"]
+
+[node name="smoke_drift" type="Node3D"]
+name = "smoke_drift"
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+emitting = false
+one_shot = true
+amount = 20
+lifetime = 3.0
+explosiveness = 0.2
+initial_velocity = Vector3(0, 3.0, 0)
+gravity = Vector3(0, -0.5, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+scale_curve = ExtResource("1")
+color_ramp = ExtResource("2")

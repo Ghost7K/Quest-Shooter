@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="//rain_weather"]
+
+[ext_resource type="Curve" path="res://resources/effects/weather/rain_scale.tres" id="1"]
+[ext_resource type="Gradient" path="res://resources/effects/weather/rain_color.tres" id="2"]
+
+[node name="rain" type="Node3D"]
+name = "rain"
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+emitting = false
+one_shot = true
+amount = 100
+lifetime = 5.0
+explosiveness = 0.2
+initial_velocity = Vector3(0, -20.0, 0)
+gravity = Vector3(0, 0, 0)
+scale = Vector3(0.5, 0.5, 0.5)
+scale_curve = ExtResource("1")
+color_ramp = ExtResource("2")

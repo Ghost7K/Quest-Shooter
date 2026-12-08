@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="//weapon_holder"]
+
+[ext_resource type="Script" path="res://scripts/entities/WeaponHolder.gd" id="1"]
+
+[node name="WeaponHolder" type="Node3D"]
+script = ExtResource("1")
+
+current_weapon = null
+
+[node name="WeaponHolder/WeaponPivot" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

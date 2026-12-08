@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="//vehicle_entity"]
+
+[ext_resource type="Script" path="res://scripts/entities/VehicleController.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/entities/weapon_holder.tscn" id="2"]
+
+[sub_resource type="BoxShape3D" id="1"]
+size = Vector3(2.5, 1.5, 5.0)
+
+[sub_resource type="BoxMesh" id="2"]
+size = Vector3(2.5, 1.5, 5.0)
+
+[node name="Vehicle" type="VehicleBody3D"]
+script = ExtResource("1")
+
+[node name="Vehicle/CollisionShape3D" type="CollisionShape3D"]
+shape = SubResource("1")
+
+[node name="Vehicle/MeshInstance3D" type="MeshInstance3D"]
+mesh = SubResource("2")
+
+[node name="Vehicle/EngineSound" type="AudioStreamPlayer3D"]
+bus = "Effects"

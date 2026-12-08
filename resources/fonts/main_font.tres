@@ -1,0 +1,9 @@
+[gd_resource type="FontFile" load_steps=1 format=3 uid="//main_font"]
+
+[resource]
+size = 16
+font_color = Color(1, 1, 1, 1)
+outline_size = 0
+outline_color = Color(0, 0, 0, 1)
+spacing = 0
+use_filter = true

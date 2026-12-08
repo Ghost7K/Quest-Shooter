@@ -1,0 +1,72 @@
+[gd_scene load_steps=8 format=3 uid="//player_entity"]
+
+[ext_resource type="Script" path="res://scripts/entities/PlayerController.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/entities/weapon_holder.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3"]
+
+[sub_resource type="CapsuleShape3D" id="1"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="Environment" id="2"]
+background_mode = 0
+background_energy = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="4"]
+streams = [5, 6, 7, 8]
+
+[sub_resource type="AudioStreamWAV" id="5"]
+loop = false
+
+[sub_resource type="AudioStreamWAV" id="6"]
+loop = false
+
+[sub_resource type="AudioStreamWAV" id="7"]
+loop = false
+
+[sub_resource type="AudioStreamWAV" id="8"]
+loop = false
+
+[node name="Player" type="CharacterBody3D"]
+network_id = 0
+is_local = false
+script = ExtResource("1")
+
+[node name="Player/CollisionShape3D" type="CollisionShape3D"]
+shape = SubResource("1")
+
+[node name="Player/Head" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Player/Head/Camera3D" type="Camera3D"]
+fov = 80
+near = 0.05
+far = 5000
+environment = SubResource("2")
+
+[node name="Player/Head/Camera3D/XRControllerLeft" type="XRController3D"]
+tracker = "left_hand"
+hand = 0
+
+[node name="Player/Head/Camera3D/XRControllerRight" type="XRController3D"]
+tracker = "right_hand"
+hand = 1
+
+[node name="Player/WeaponHolder" type="Node3D" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.2, -0.5)
+
+[node name="Player/HUD" type="CanvasLayer" instance=ExtResource("3")]
+
+[node name="Player/VoiceChat" type="AudioStreamPlayer3D"]
+bus = "Voice"
+stream = SubResource("4")
+
+[node name="Player/FootstepPlayer" type="AudioStreamPlayer3D"]
+bus = "Effects"
+stream = SubResource("5")
+
+[node name="Player/WeaponSounds" type="AudioStreamPlayer3D"]
+bus = "Weapons"
+
+[node name="Player/Ragdoll" type="Node3D"]
+visible = false
