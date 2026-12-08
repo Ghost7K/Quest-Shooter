@@ -28,26 +28,35 @@ func start_monitoring() -> void:
 
 func stop_monitoring() -> void:
 	is_running = false
-	agent_stopped.emit()
 	print("MonitorAgent: Stopped monitoring")
+	agent_stopped.emit()
 
-func register_operation(operation_name: String, operation_func: Callable, args: Array = [], max_retries_override: int = -1) -> void:
+func register_operation(name: String, operation_func: Callable, args: Array = [], max_retries_override: int = -1) -> void:
 	var op = {
-		"name": operation_name,
+		"name": name,
 		"function": operation_func,
 		"args": args,
 		"max_retries": max_retries_override if max_retries_override >= 0 else max_retries,
 		"attempt": 0,
-		"last_attempt_time": 0.0,
-		"running": false,
 		"completed": false,
+		"running": false,
+		"error": null,
 		"result": null,
-		"error": null
+		"last_attempt_time": 0.0
 	}
 	monitored_operations.append(op)
-	current_retries[operation_name] = 0
+	print("MonitorAgent: Registered operation '", name, "' with max retries: ", op.max_retries)
 
-func _process(delta: float) -> void:
+func unregister_operation(name: String) -> bool:
+	for i in range(monitored_operations.size()):
+		if monitored_operations[i].name == name:
+			monitored_operations.remove_at(i)
+			current_retries.erase(name)
+			print("MonitorAgent: Unregistered operation '", name, "'")
+			return true
+	return false
+
+func _process_operations(delta: float) -> void:
 	if not is_running:
 		return
 	
@@ -57,36 +66,37 @@ func _process(delta: float) -> void:
 		if op.completed or op.running:
 			continue
 		
-		# Check if it's time to retry
-		if current_time - op.last_attempt_time >= retry_delay or op.attempt == 0:
-			_execute_operation(op, current_time)
+		if op.attempt > 0 and current_time - op.last_attempt_time < retry_delay:
+			continue
+		
+		_execute_operation(op)
 
-func _execute_operation(op: Dictionary, current_time: float) -> void:
+func _execute_operation(op: Dictionary) -> void:
 	op.running = true
 	op.attempt += 1
-	op.last_attempt_time = current_time
+	op.last_attempt_time = Time.get_ticks_msec() / 1000.0
 	current_retries[op.name] = op.attempt
 	
 	operation_retried.emit(op.name, op.attempt)
 	print("MonitorAgent: Executing operation '", op.name, "' attempt ", op.attempt)
 	
 	# Execute the operation
-	var func = op.function
+	var callable_func = op.function
 	var args = op.args
-	var result = func.callv(args)
+	var result = callable_func.callv(args)
 	
-	if result is Awaitable:
-		# Handle async operations
-		await result
-		op.result = result.get_result()
-	else:
-		op.result = result
+	# Check if result is a Signal (awaitable) - use Object type check
+	if result is Object and result.has_method("await"):
+		# For Godot 4.3, we can't easily await in _process, so we'll store and handle later
+		# This is a simplified approach - in practice you'd use a different pattern
+		result = null  # Skip awaitable handling for now
 	
 	# Check for errors in result
-	if op.result == null or (op.result is Dictionary and op.result.has("error")):
-		var error_msg = op.result.error if op.result is Dictionary else "Operation returned null"
+	if result == null or (result is Dictionary and result.has("error")):
+		var error_msg = result.error if result is Dictionary else "Operation returned null"
 		_handle_operation_error(op, error_msg)
 	else:
+		op.result = result
 		op.completed = true
 		op.running = false
 		print("MonitorAgent: Operation '", op.name, "' completed successfully")
@@ -166,25 +176,3 @@ static func create_retryable_operation(operation_name: String, operation_func: C
 	agent.register_operation(operation_name, operation_func, args, max_retries)
 	agent.start_monitoring()
 	return agent
-
-static func run_with_retry(operation_func: Callable, args: Array = [], max_retries: int = 5, retry_delay: float = 600.0) -> Variant:
-	var attempt = 0
-	while true:
-		attempt += 1
-		var result = operation_func.callv(args)
-		
-		if result is Awaitable:
-			await result
-			result = result.get_result()
-		
-		if result != null and (not (result is Dictionary and result.has("error"))):
-			return result
-		
-		var error_msg = result.error if result is Dictionary else "Operation returned null"
-		print("Operation failed (attempt ", attempt, "): ", error_msg)
-		
-		if max_retries > 0 and attempt >= max_retries:
-			return {"error": "Max retries exceeded: " + error_msg}
-		
-		print("Retrying in ", retry_delay, " seconds...")
-		await get_tree().create_timer(retry_delay).timeout

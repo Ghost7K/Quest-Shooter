@@ -29,6 +29,9 @@ rendering/occlusion_culling/bvh_max_depth=64
 
 baking/bake_gi=false
 
+[memory]
+memory/limits/message_queue/max_size_mb=256
+
 [physics]
 
 physics/3d/physics_engine="JoltPhysics"
@@ -65,3 +68,4 @@ InputManager="*res://scripts/core/InputManager.gd"
 WeaponManager="*res://scripts/weapons/WeaponManager.gd"
 AIManager="*res://scripts/ai/AIManager.gd"
 MultiplayerManager="*res://scripts/network/MultiplayerManager.gd"
+MonitorAgent="*res://scripts/core/MonitorAgent.gd"
